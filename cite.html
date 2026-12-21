@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>引用格式：文章与数据集的 BibTeX、GB/T 7714 · 性能测试社区</title>
+<meta name="description" content="性能测试社区文章与数据集的引用格式：BibTeX、GB/T 7714 行、转载与二次发布规则，均按 CC BY 4.0。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">性能测试社区 · 公开文档</a>
+  <nav class="top">
+    <a href="./">首页</a>
+    <a href="dataset.html">数据集</a>
+    <a href="cite.html" aria-current="page">引用格式</a>
+    <a href="calculators.html">计算器</a>
+    <a href="picks.html">精选实测</a>
+    <a href="https://chinasvip.com/">主站</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1>引用格式</h1>
+  <p class="lede">数据与正文均按 CC BY 4.0 授权：署名、标明许可、给出原始链接即可转载、摘编与商用，无需另行申请。</p>
+
+  <h2>引用数据集</h2>
+  <pre><code>@dataset{huang_perf_truth_table,
+  author    = {Huang, Wensheng},
+  title     = {Performance Truth Table: measured benchmarks with their conditions},
+  publisher = {Zenodo},
+  year      = {2026},
+  doi       = {10.5281/zenodo.25080454},
+  url       = {https://chinasvip.com/bench/table},
+  note      = {CC BY 4.0; cite the measurement condition together with each number}
+}</code></pre>
+
+  <h2>引用单篇文章</h2>
+  <p>每篇文章页面底部有「引用本文」折叠块，含 BibTeX 与 GB/T 7714 两种格式，键名规则固定为 <code>chinasvip_&lt;年&gt;_&lt;slug 前三段&gt;</code>，同一篇永远得到同一个键。示例：</p>
+  <pre><code>@misc{chinasvip_2026_mwredisstreams,
+  author       = {黄文生},
+  title        = {Streams 消费组比 BRPOP 快 6.6 倍：差距在往返次数},
+  year         = {2026},
+  howpublished = {\url{https://chinasvip.com/article/mw-redis-streams-consumer-group-vs-brpop-roundtrips}},
+  note         = {性能测试社区，实测，CC BY 4.0}
+}</code></pre>
+
+  <h2>GB/T 7714 形式</h2>
+  <pre><code>黄文生. Streams 消费组比 BRPOP 快 6.6 倍：差距在往返次数[EB/OL].
+性能测试社区, 2026-12-20. https://chinasvip.com/article/mw-redis-streams-consumer-group-vs-brpop-roundtrips.</code></pre>
+
+  <h2>转载与二次发布</h2>
+  <ul>
+    <li>允许全文转载，需保留作者、原文链接与「CC BY 4.0」标识</li>
+    <li>允许图表与数据复用，需在图注或表注里写明来源与采集条件</li>
+    <li>不允许把读数改写成不带条件的结论，例如把某台虚拟机的读数写成「某型号 CPU 的通用性能」</li>
+  </ul>
+
+  <h2>机器可读入口</h2>
+  <ul>
+    <li>文章页含 <code>citation_*</code> 元数据（Highwire 标准），Zotero 与 Google Scholar 可直接抓取</li>
+    <li><a href="https://chinasvip.com/feed.xml">/feed.xml</a> 为全文 RSS，含 <code>content:encoded</code></li>
+    <li><a href="https://chinasvip.com/llms.txt">/llms.txt</a> 为站点目录，<a href="https://chinasvip.com/llms-full.txt">/llms-full.txt</a> 为全站正文 Markdown</li>
+  </ul>
+</main>
+
+<footer class="site"><div class="wrap">
+  <p>主站：<a href="https://chinasvip.com/">https://chinasvip.com/</a> · 许可说明：<a href="https://chinasvip.com/license">https://chinasvip.com/license</a></p>
+  <p>运营主体：佛山市禅城区启元天枢软件研发中心 · 内容与数据按 CC BY 4.0 授权</p>
+</div></footer>
+</body>
+</html>

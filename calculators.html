@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算力计算器说明：GPU 显存与吞吐、CPU 并发上限 · 性能测试社区</title>
+<meta name="description" content="GPU 显存与吞吐估算、CPU 并发上限估算两个在线计算器的输入含义、计算公式与读数解释，含常见误读。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">性能测试社区 · 公开文档</a>
+  <nav class="top">
+    <a href="./">首页</a>
+    <a href="dataset.html">数据集</a>
+    <a href="cite.html">引用格式</a>
+    <a href="calculators.html" aria-current="page">计算器</a>
+    <a href="picks.html">精选实测</a>
+    <a href="https://chinasvip.com/">主站</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1>两个计算器怎么读</h1>
+  <p class="lede">计算器给的是量级判断，不是精确预测。它的用处是回答两个问题：这张卡装不装得下，这台机器的并发上限卡在哪一环。</p>
+
+  <h2>GPU 计算器</h2>
+  <p>入口：<a href="https://chinasvip.com/gpu-calculator">https://chinasvip.com/gpu-calculator</a></p>
+  <table>
+    <tr><th>输入</th><th>含义</th><th>常见填错</th></tr>
+    <tr><td>模型参数与精度</td><td>参数量与权重精度，决定权重显存</td><td>把量化后的等效参数量当成原始参数量</td></tr>
+    <tr><td>上下文长度与批大小</td><td>KV Cache 随两者线性增长</td><td>只改批大小，忽略上下文对 KV Cache 的影响</td></tr>
+    <tr><td>可用显存比例</td><td>扣掉框架与碎片后的可用比例</td><td>按标称显存算，忽略 5%–15% 的框架占用</td></tr>
+  </table>
+  <p>输出分两段：装不装得下（显存判断），跑多快（带宽与算力两个上限取小）。判断吞吐时先看带宽还是算力受限，再谈优化，否则会把带宽瓶颈当算力问题处理。</p>
+
+  <h2>CPU 计算器</h2>
+  <p>入口：<a href="https://chinasvip.com/cpu-calculator">https://chinasvip.com/cpu-calculator</a></p>
+  <table>
+    <tr><th>输入</th><th>含义</th><th>常见填错</th></tr>
+    <tr><td>核数与主频</td><td>决定指令级并发上限</td><td>用睿频当持续频率</td></tr>
+    <tr><td>内存通道数</td><td>决定带宽上限，往往是先到的那道墙</td><td>只算核心数，不算每核可用带宽</td></tr>
+    <tr><td>单请求 CPU 时间</td><td>来自实测，不是估算</td><td>用压测平均值代替稳态值</td></tr>
+  </table>
+  <p>输出是并发上限与对应吞吐。若压测值明显低于计算值，先查施压端是否饱和，再查被测端锁与系统调用。</p>
+
+  <h2>可嵌入结论卡</h2>
+  <p>需要在文档或博客里嵌入结论时，用 <code>https://chinasvip.com/gpu-calculator/embed?c=&lt;卡型号&gt;</code> 作为 iframe 地址，页面底部自带来源链接。嵌入页不参与搜索引擎收录，避免与主页面争夺同一批关键词。</p>
+
+  <h2>数据来源</h2>
+  <p>21 张 GPU 卡的显存、带宽与精度算力见 <a href="https://chinasvip.com/api/gpu-specs.json">https://chinasvip.com/api/gpu-specs.json</a>，缺失字段单列标注，不用估算值补齐。字段与协议见 <a href="dataset.html">数据集页</a>。</p>
+</main>
+
+<footer class="site"><div class="wrap">
+  <p>主站：<a href="https://chinasvip.com/">https://chinasvip.com/</a> · GPU 选型：<a href="https://chinasvip.com/gpu">https://chinasvip.com/gpu</a></p>
+  <p>运营主体：佛山市禅城区启元天枢软件研发中心 · 内容与数据按 CC BY 4.0 授权</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>性能测试社区 · 公开文档与数据入口</title>
+<meta name="description" content="性能测试社区（chinasvip.com）的公开文档入口：实测数据集、引用格式、算力计算器用法与精选实测文章。数据与正文均按 CC BY 4.0 授权。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">性能测试社区 · 公开文档</a>
+  <nav class="top">
+    <a href="./" aria-current="page">首页</a>
+    <a href="dataset.html">数据集</a>
+    <a href="cite.html">引用格式</a>
+    <a href="calculators.html">计算器</a>
+    <a href="picks.html">精选实测</a>
+    <a href="https://chinasvip.com/">主站</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1>性能测试社区：文档、数据与引用入口</h1>
+  <p class="lede">这个站点是 <a href="https://chinasvip.com/">chinasvip.com</a> 的公开文档入口，只放三类东西：可以被引用的数据、可以被复制走的引用格式、可以被独立验证的测量说明。文章正文留在主站。</p>
+
+  <h2>这里有什么</h2>
+  <ul>
+    <li><a href="dataset.html">性能真值表（Performance Truth Table）</a>：同一份脚本在 5 台规格不同的机器上各跑 5 轮，14 个指标的中位数、观测区间与变异系数并排放。数据集在 Zenodo 有概念 DOI，可整表引用。</li>
+    <li><a href="cite.html">引用格式</a>：文章与数据集的 BibTeX、GB/T 7714 行、允许的转载方式。全部按 CC BY 4.0 授权。</li>
+    <li><a href="calculators.html">算力计算器说明</a>：GPU 显存与吞吐估算、CPU 并发上限估算的输入含义与读数解释。</li>
+    <li><a href="picks.html">精选实测</a>：12 篇结论明确、可复现的文章，每篇一句话说清它回答了什么。</li>
+  </ul>
+
+  <h2>主站现在有什么</h2>
+  <table>
+    <tr><th>项目</th><th>数量</th><th>说明</th></tr>
+    <tr><td>实测文章</td><td>402 篇</td><td>截至 2026-12-21。每篇带机器规格、命令与原始数据</td></tr>
+    <tr><td>基准矩阵</td><td>14 个指标 × 5 台机器 × 5 轮</td><td>跨机比较时标出不可直接比较的格子</td></tr>
+    <tr><td>GPU 规格</td><td>21 张卡</td><td>显存、带宽、精度算力，缺失值单列标注</td></tr>
+    <tr><td>数据集</td><td>1 套，带 DOI</td><td>CSV 与 JSON 两种形式，随读数带测量条件</td></tr>
+  </table>
+
+  <h2>怎么用这些数据</h2>
+  <p>引用单个数字时，请把测量条件一起给出：机器规格、软件版本、命令与采集时间。主站每条读数都附这四项，单独把数字摘走而不带条件，会让读者误以为它可以跨机型直接比较。</p>
+  <p class="note">数据以 CSV 与 JSON 两种形式发布，字段含义与采集协议写在 <a href="dataset.html">数据集页</a>。</p>
+</main>
+
+<footer class="site"><div class="wrap">
+  <p>主站：<a href="https://chinasvip.com/">https://chinasvip.com/</a> · 数据集：<a href="https://chinasvip.com/bench/table">https://chinasvip.com/bench/table</a></p>
+  <p>运营主体：佛山市禅城区启元天枢软件研发中心 · 内容与数据按 CC BY 4.0 授权</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精选实测：12 篇可复现的性能结论 · 性能测试社区</title>
+<meta name="description" content="从 402 篇实测文章中挑出的 12 篇：每篇一个明确结论、带机器规格与可复现命令，覆盖压测方法、数据库、中间件、故障诊断与 GPU。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">性能测试社区 · 公开文档</a>
+  <nav class="top">
+    <a href="./">首页</a>
+    <a href="dataset.html">数据集</a>
+    <a href="cite.html">引用格式</a>
+    <a href="calculators.html">计算器</a>
+    <a href="picks.html" aria-current="page">精选实测</a>
+    <a href="https://chinasvip.com/">主站</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1>12 篇精选实测</h1>
+  <p class="lede">挑的标准只有一个：结论能被独立复现。每篇都写明机器规格、软件版本、命令与采集时间，读者按文中步骤重跑应该得到同一量级的结果。</p>
+
+  <div class="pick">
+    <h3><a href="https://chinasvip.com/article/mw-redis-streams-consumer-group-vs-brpop-roundtrips">Streams 消费组比 BRPOP 快 6.6 倍：差距在往返次数</a></h3>
+    <p>30 万条 192 字节消息，List + BRPOP 端到端 128.3 秒，Streams 消费组 19.3 秒。差距来自每条消息的往返次数，不是序列化开销。</p>
+  </div>
+  <div class="pick">
+    <h3><a href="https://chinasvip.com/article/mw-redis-thp-bgsave-anonhugepages-zero">Redis 的大页占用是 0 kB：关掉透明大页，BGSAVE 停顿没变短</a></h3>
+    <p>4.61 GiB 数据的 Redis 7.0.1，透明大页开关前后 BGSAVE 停顿无差异。先确认进程是否真的用上了大页，再谈调优。</p>
+  </div>
+  <div class="pick">
+    <h3><a href="https://chinasvip.com/article/app-ctypes-callback-gil-negative-scaling">ctypes 回调开 4 线程：比单线程慢 11.5 倍</a></h3>
+    <p>同一算式五种写法：C 内联 1.03 ns、批量数组 1.46 ns、纯 Python 177 ns。跨语言回调把 GIL 争用放大，加线程不涨反跌。</p>
+  </div>
+  <div class="pick">
+    <h3><a href="https://chinasvip.com/article/gurus-flame-graph-frame-pointer-inline-stack-collapse">省帧指针后火焰图只剩一层：1944 个栈样本全断在 main</a></h3>
+    <p>同一段 C 负载、五种编译与回溯组合各采 99 Hz 20 秒。省帧指针让 fp 回溯全部失效，火焰图看起来「很平」，其实是数据错了。</p>
+  </div>
+  <div class="pick">
+    <h3><a href="https://chinasvip.com/article/gpu-p40-power-limit-void-clock-lock-per-watt">限功耗对 P40 无效：满载只吃 123 W</a></h3>
+    <p>Tesla P40 24 GB 单卡实测：nvidia-smi 设功耗上限后满载功耗与吞吐都不变，卡本身没碰到功耗墙，按每瓦算力做选型时要先看这一点。</p>
+  </div>
+  <div class="pick">
+    <h3><a href="https://chinasvip.com/article/cloud-mtu-1400-pps-cost-not-throughput">MTU 1400 的吞吐与 1500 相同：代价是每秒包数多 7.3%</a></h3>
+    <p>同一对 veth 上调 MTU，TCP 吞吐无可测变化，pps 上升 7.3%。要评估的是包处理能力，不是带宽。</p>
+  </div>
+  <div class="pick">
+    <h3><a href="https://chinasvip.com/article/db-pgrestore-j-oversubscribe-serial-copy">pg_restore -j 4 比 -j 2 更慢：大表 COPY 是不可切的串行段</a></h3>
+    <p>4 vCPU / 24 GiB 数据库机上一个库的恢复：并行度只按转储条目切分，单张大表的数据装载始终串行，加 -j 反而增加切换开销。</p>
+  </div>
+  <div class="pick">
+    <h3><a href="https://chinasvip.com/article/dg-dns-getaddrinfo-timeout-ten-seconds">DNS 黑洞把解析拖到 10 秒：默认超时要乘两次重试</a></h3>
+    <p>DNS 不回包时一次 getaddrinfo 耗时 10011 毫秒，等于默认超时乘以 attempts。应用侧看到的「偶发 10 秒卡顿」多数是这个。</p>
+  </div>
+  <div class="pick">
+    <h3><a href="https://chinasvip.com/article/lt-monotonic-clock-vs-wall-clock-latency">延迟要用单调时钟量：一次 500 毫秒校时能造出 501 毫秒的假样本</a></h3>
+    <p>压测端用墙钟记时间，一次 NTP 校时就能造出 501 毫秒的假样本与 −298 毫秒的负延迟。P99 长尾里有一部分是测量工具自己造的。</p>
+  </div>
+  <div class="pick">
+    <h3><a href="https://chinasvip.com/article/mw-nginx-limit-req-burst-false-positive">limit_req 的 burst 只管突发：稳态超发照丢 11.5%</a></h3>
+    <p>nginx 1.24，rate=100r/s、实际 120 次/秒：burst 从 1 加到 50，被拒比例只从 16.7% 降到 11.5%。稳态超发要靠限流前的容量判断，不是调 burst。</p>
+  </div>
+  <div class="pick">
+    <h3><a href="https://chinasvip.com/article/app-asyncio-sync-file-read-loop-budget">线程池救不了同步文件读：4 KiB 一次只有 13 微秒</a></h3>
+    <p>asyncio 里同步文件读的耗时账：4 KiB 热读 13 微秒，冷读高两个数量级。判断要不要改异步，先看单次耗时与调用频率的乘积。</p>
+  </div>
+  <div class="pick">
+    <h3><a href="https://chinasvip.com/article/gurus-5whys-counter-evidence-five-layers">5 Whys 到第三层就靠猜：p99 涨 3.2 倍，p50 一动没动</a></h3>
+    <p>一次可控的句柄泄漏故障走完五层追问，每层给一条计数器读数与量级校验。p99 从 1.63 涨到 4.96 毫秒而 p50 不动，是长尾问题不是整体变慢。</p>
+  </div>
+
+  <p class="note">全部 402 篇见主站 <a href="https://chinasvip.com/articles">https://chinasvip.com/articles</a>，按频道浏览见 <a href="https://chinasvip.com/">首页</a> 的八个频道入口。</p>
+</main>
+
+<footer class="site"><div class="wrap">
+  <p>主站：<a href="https://chinasvip.com/">https://chinasvip.com/</a> · 故障排查入口：<a href="https://chinasvip.com/troubleshoot">https://chinasvip.com/troubleshoot</a></p>
+  <p>运营主体：佛山市禅城区启元天枢软件研发中心 · 内容与数据按 CC BY 4.0 授权</p>
+</div></footer>
+</body>
+</html>

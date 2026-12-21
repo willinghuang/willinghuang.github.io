@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>性能真值表：14 个指标 × 5 台机器 × 5 轮 · 性能测试社区</title>
+<meta name="description" content="Performance Truth Table 数据集说明：测量协议、字段含义、跨机比较的边界、CSV 与 JSON 下载地址，以及 Zenodo 概念 DOI。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">性能测试社区 · 公开文档</a>
+  <nav class="top">
+    <a href="./">首页</a>
+    <a href="dataset.html" aria-current="page">数据集</a>
+    <a href="cite.html">引用格式</a>
+    <a href="calculators.html">计算器</a>
+    <a href="picks.html">精选实测</a>
+    <a href="https://chinasvip.com/">主站</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <h1>性能真值表（Performance Truth Table）</h1>
+  <p class="lede">同一份脚本，在 5 台规格不同的机器上各跑 5 轮，给出 14 个指标的中位数、观测区间与变异系数。目的不是比出谁快，而是把「同一个数字在不同条件下差多少」摊开。</p>
+
+  <h2>数据集在哪</h2>
+  <table>
+    <tr><th>形式</th><th>地址</th></tr>
+    <tr><td>网页版（带解释）</td><td><a href="https://chinasvip.com/bench/table">https://chinasvip.com/bench/table</a></td></tr>
+    <tr><td>JSON</td><td><a href="https://chinasvip.com/api/bench.json">https://chinasvip.com/api/bench.json</a></td></tr>
+    <tr><td>CSV</td><td><a href="https://chinasvip.com/bench/table.csv">https://chinasvip.com/bench/table.csv</a></td></tr>
+    <tr><td>概念 DOI</td><td><a href="https://doi.org/10.5281/zenodo.25080454">10.5281/zenodo.25080454</a></td></tr>
+  </table>
+
+  <h2>测量协议</h2>
+  <ul>
+    <li>每台机器跑 5 轮，每轮前清缓存并记录负载基线；中位数取 5 轮，区间取最小与最大</li>
+    <li>每格带变异系数，超过 5% 的格子标出，提醒读者这一格不稳定的原因</li>
+    <li>机器规格（CPU 型号、vCPU、内存、磁盘、系统版本、运行时版本）随格保存，跨机绝对值不可直接比较处逐一标注</li>
+  </ul>
+
+  <h2>字段说明</h2>
+  <table>
+    <tr><th>字段</th><th>含义</th></tr>
+    <tr><td><code>metrics</code></td><td>指标名与单位，例如线程切换耗时（µs）、随机读 IOPS</td></tr>
+    <tr><td><code>machines</code></td><td>机器角色与规格，写作「12 vCPU / 125 GiB 测试机」这类形式，不写内部编号</td></tr>
+    <tr><td><code>readings</code></td><td>读数、观测区间、变异系数与轮次</td></tr>
+    <tr><td><code>collected_at</code></td><td>采集日期，当前版本为 2026-12-08</td></tr>
+    <tr><td><code>dataset</code></td><td>数据集标识，当前为 chinasvip-bench-2026-12</td></tr>
+  </table>
+
+  <h2>已知边界</h2>
+  <ul>
+    <li>虚拟机无性能计数器（PMU），事件类指标用等价替代方案测量，替代方式在对应文章里写明</li>
+    <li>同宿主虚拟机之间的网络走内存拷贝，不等于物理网络，涉及网络的格子标了「同宿主」</li>
+    <li>GPU 侧只有单卡 Tesla P40 24 GB 的读数，多卡与其它型号暂无实测</li>
+  </ul>
+
+  <h2>许可</h2>
+  <p>数据集按 CC BY 4.0 发布：署名、给出版本与测量条件即可转载与商用。引用格式见 <a href="cite.html">引用格式</a>。</p>
+</main>
+
+<footer class="site"><div class="wrap">
+  <p>主站：<a href="https://chinasvip.com/">https://chinasvip.com/</a> · 数据集页：<a href="https://chinasvip.com/bench/table">https://chinasvip.com/bench/table</a></p>
+  <p>运营主体：佛山市禅城区启元天枢软件研发中心 · 内容与数据按 CC BY 4.0 授权</p>
+</div></footer>
+</body>
+</html>
